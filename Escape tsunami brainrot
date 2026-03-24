@@ -1,0 +1,27 @@
+print("Hello World")
+
+-- COMBO GOD MODE
+local plr = game.Players.LocalPlayer
+
+while true do
+    task.wait(0.1)
+
+    if plr.Character then
+        local char = plr.Character
+        local hum = char:FindFirstChildOfClass("Humanoid")
+        local root = char:FindFirstChild("HumanoidRootPart")
+
+        if hum then
+            hum.Health = hum.MaxHealth
+            hum:SetStateEnabled(Enum.HumanoidStateType.Dead, false)
+            hum:SetStateEnabled(Enum.HumanoidStateType.FallingDown, false)
+        end
+
+        if root then
+            -- Anti tsunami: only triggers when falling fast
+            if root.Velocity.Y < -10 then
+                root.Velocity = Vector3.new(0, 30, 0)
+            end
+        end
+    end
+end
